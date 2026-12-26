@@ -33,7 +33,7 @@
       <div class="hero-right">
           <p class="hello">Hello, I'm</p>
           <h1>Aitzaz <span>Ghalib</span></h1>
-          <h2>Web <span>Developer</span></h2>
+          <h2><span id="changingText">Website Designer</span></h2>
           <p class="intro">I create modern, responsive and
           user-friendly websites using HTML, CSS and
           WordPress.</p>
@@ -194,6 +194,36 @@
         var url = "https://wa.me/923275213308?text=" + encodeURIComponent(message);
         window.open(url, "_blank");
     }
+    var sections = document.querySelectorAll("section[id], div[id]");
+var navLinks = document.querySelectorAll(".nav-links a");
+window.addEventListener("scroll", function() {
+    var current = "home";
+    sections.forEach(function(section) {
+        if (window.scrollY >= section.offsetTop - 200) {
+            current = section.id;
+        }
+    });
+    navLinks.forEach(function(link) {
+        link.classList.remove("active");
+        if (link.getAttribute("href") == "#" + current) {
+            link.classList.add("active");
+        }
+    });
+});
+var words = ["Website Designer", "WordPress Developer", "Elementor Expert"];
+var wordIndex = 0;
+var changingText = document.getElementById("changingText");
+setInterval(function() {
+    wordIndex = wordIndex + 1;
+    if (wordIndex >= words.length) {
+        wordIndex = 0;
+    }
+    changingText.style.opacity = "0";
+    setTimeout(function() {
+        changingText.textContent = words[wordIndex];
+        changingText.style.opacity = "1";
+    }, 400);
+}, 2500);
 </script>
 
 
