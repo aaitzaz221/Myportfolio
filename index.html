@@ -136,16 +136,65 @@
   </section>
 
   <section class="contact" id="contact">
-      <h2 class="section-title">Contact <span>Me</span></h2>
-      <p class="contact-text">Email: aaitzaz221@gmail.com</p>
-      <p class="contact-text">WhatsApp: 03275213308</p>
+      <div class="contact-row">
+
+          <div class="card form-card">
+              <h2>Get in <span>Touch</span></h2>
+              <label>Your Name</label>
+              <input type="text" id="clientName" placeholder="Enter your name">
+              <label>WhatsApp Number</label>
+              <input type="text" id="clientNumber" placeholder="Enter your WhatsApp number">
+              <label>Which type of service do you want?</label>
+              <textarea id="clientService" rows="4" placeholder="Write here..."></textarea>
+              <button class="submit-btn" onclick="sendWhatsApp()">Submit</button>
+          </div>
+
+          <div class="card info-card">
+              <h2>Contact <span>Info</span></h2>
+              <p><strong>Name:</strong> Aitzaz Ahmad Ghalib</p>
+              <p><strong>Email:</strong> aaitzaz221@gmail.com</p>
+              <p><strong>WhatsApp:</strong> 03275213308</p>
+              <h3>We provide these services:</h3>
+              <p>Website Designing</p>
+              <p>HTML</p>
+              <p>CSS</p>
+              <p>JavaScript</p>
+              <p>WordPress Website</p>
+          </div>
+
+      </div>
   </section>
     <footer>
       <p>© 2026 Aitzaz Ahmad Ghalib. All Rights Reserved.</p>
       <p>Thanks for visiting my portfolio</p>
       <p>Privacy Policy | Terms &amp; Conditions</p>
   </footer>
+  <a href="#home" class="top-btn" id="topBtn">↑</a>
+  <script>
+    var topBtn = document.getElementById("topBtn");
+    window.onscroll = function() {
+        if (window.scrollY > 300) {
+            topBtn.style.display = "block";
+        } else {
+            topBtn.style.display = "none";
+        }
+    };
 
+    function sendWhatsApp() {
+        var name = document.getElementById("clientName").value;
+        var number = document.getElementById("clientNumber").value;
+        var service = document.getElementById("clientService").value;
+        if (name == "" || number == "" || service == "") {
+            alert("Please fill all the boxes first.");
+            return;
+        }
+        var message = "Assalam-o-Alaikum, my name is " + name +
+                      ". My WhatsApp number is " + number +
+                      ". I want this service: " + service;
+        var url = "https://wa.me/923275213308?text=" + encodeURIComponent(message);
+        window.open(url, "_blank");
+    }
+</script>
 
 
 </body>
