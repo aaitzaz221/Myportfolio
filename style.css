@@ -282,6 +282,7 @@
        display: flex;
        flex-wrap: nowrap;
        justify-content: space-between;
+       align-items: center;
        gap: 6px;
    }
 
@@ -289,6 +290,7 @@
        margin: 0;
        font-size: 12px;
        white-space: nowrap;
+       line-height: 1;
    }
 
    .nav-links a.active {
@@ -335,20 +337,9 @@
        margin: 0;
    }
 
-   .about, .skills {
-       padding: 30px 16px;
-   }
-
-   .about-row {
+   .about-skills {
        flex-direction: column;
-   }
-
-   .about-img img {
-       width: 100%;
-   }
-
-   .skill-boxes {
-       flex-direction: column;
+       padding: 20px 16px;
    }
 
    .projects-row {
