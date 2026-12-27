@@ -576,11 +576,12 @@ footer {
     left: -260px;
     width: 240px;
     height: 100%;
-    background: #0b1220;
+    background: #111c2e;
     flex-direction: column;
     align-items: flex-start;
-    gap: 22px;
-    padding: 80px 25px;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 70px 25px;
     transition: left 0.3s ease;
     z-index: 1000;
     box-shadow: 4px 0 20px rgba(0,0,0,0.5);
@@ -590,5 +591,8 @@ footer {
   }
   .nav-links a {
     font-size: 18px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #1e3a5f;
+    width: 100%;
   }
 }
