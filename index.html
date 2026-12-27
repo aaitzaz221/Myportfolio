@@ -579,8 +579,15 @@
       const name = document.getElementById("clientName").value.trim();
       const email = document.getElementById("clientEmail").value.trim();
       const service = document.getElementById("clientService").value.trim();
-      const message = `Assalam-o-Alaikum, my name is ${name}.${email ? " My email is " + email + "." : ""} I would like to discuss: ${service}`;
-      openWhatsAppMessage(message);
+      const projectType = document.getElementById("projectType").value;
+      const projectType = document.getElementById("projectType").value;
+
+const message = `Assalam-o-Alaikum, my name is ${name}.
+${email ? "My email is " + email + "." : ""}
+Project Type: ${projectType}.
+I would like to discuss: ${service}`;
+
+openWhatsAppMessage(message);
     });
     document.getElementById("whatsappFloat").addEventListener("click", event => {
       event.preventDefault();
@@ -593,6 +600,164 @@
       window.setTimeout(() => document.getElementById("loader").classList.add("loader-hidden"), 350);
     });
     window.setTimeout(() => document.getElementById("loader").classList.add("loader-hidden"), 3500);
+    
+/* =========================================
+   ADVANCED PORTFOLIO FEATURES
+========================================= */
+
+(() => {
+
+  /* ADVANCED PROJECT SEARCH */
+
+  const searchInput = document.getElementById("projectSearch");
+  const projectCount = document.getElementById("projectCount");
+
+  const cards = [
+    ...document.querySelectorAll(".project-card")
+  ];
+
+  function updateGallery() {
+
+    const query = searchInput.value
+      .toLowerCase()
+      .trim();
+
+    let visible = 0;
+
+    cards.forEach(card => {
+
+      const matchesSearch =
+        card.textContent.toLowerCase().includes(query);
+
+      card.classList.toggle(
+        "is-search-hidden",
+        !matchesSearch
+      );
+
+      if (
+        matchesSearch &&
+        !card.classList.contains("is-filtered-out")
+      ) {
+        visible++;
+      }
+
+    });
+
+    projectCount.textContent =
+      visible + (visible === 1 ? " Project" : " Projects");
+
+  }
+
+  searchInput.addEventListener(
+    "input",
+    updateGallery
+  );
+
+  document.querySelectorAll(".filter-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      setTimeout(updateGallery, 0);
+
+    });
+
+  });
+
+  updateGallery();
+
+
+  /* PROJECT IMAGE LIGHTBOX */
+
+  const lightbox =
+    document.getElementById("galleryLightbox");
+
+  const lightboxImage =
+    document.getElementById("lightboxImage");
+
+  const closeLightbox =
+    document.getElementById("closeLightbox");
+
+  document.querySelectorAll(".project-image img").forEach(img => {
+
+    img.addEventListener("click", () => {
+
+      lightboxImage.src = img.src;
+      lightboxImage.alt = img.alt;
+
+      lightbox.classList.add("active");
+
+      lightbox.setAttribute(
+        "aria-hidden",
+        "false"
+      );
+
+      document.body.style.overflow = "hidden";
+
+    });
+
+  });
+
+  function hideLightbox() {
+
+    lightbox.classList.remove("active");
+
+    lightbox.setAttribute(
+      "aria-hidden",
+      "true"
+    );
+
+    lightboxImage.src = "";
+
+    document.body.style.overflow = "";
+
+  }
+
+  closeLightbox.addEventListener(
+    "click",
+    hideLightbox
+  );
+
+  lightbox.addEventListener("click", event => {
+
+    if (event.target === lightbox) {
+      hideLightbox();
+    }
+
+  });
+
+  document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+      hideLightbox();
+    }
+
+  });
+
+
+  /* CONTACT FORM CHARACTER COUNTER */
+
+  const messageBox =
+    document.getElementById("clientService");
+
+  const messageCount =
+    document.getElementById("messageCount");
+
+  function updateMessageCount() {
+
+    messageCount.textContent =
+      messageBox.value.length;
+
+  }
+
+  messageBox.addEventListener(
+    "input",
+    updateMessageCount
+  );
+
+  updateMessageCount();
+
+})();
+
   </script>
 </body>
 </html>
