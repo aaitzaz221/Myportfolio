@@ -1,326 +1,493 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aitzaz ahmad-web developer</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Aitzaz Ahmad Ghalib — web developer creating modern, responsive websites with HTML, CSS, JavaScript and WordPress.">
+  <title>Aitzaz Ahmad Ghalib | Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="loader">
-  <div class="loader-ring"></div>
-  <p>Aitzaz Ahmad Ghalib</p>
-    </div>
-    <nav>
-        <div class="logo" ><span>Aitzaz</span>Ahmad</div>
-        <button class="menu-btn" id="menuBtn">☰</button>
-        <button class="close-btn" id="closeBtn">✕</button>
-        <div class="nav-links">
-            <a href="#home" class="active">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#services">Services</a>
-            <a href="#contact">Contact</a>
-        </div>
-          <a href="#contact" class="hire-btn">Hire Me</a>
+  <div class="site-loader" id="loader" aria-label="Loading website">
+    <div class="loader-ring"></div>
+    <p>Aitzaz Ahmad Ghalib</p>
+  </div>
+
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="logo" href="#home" aria-label="Aitzaz Ahmad home"><span>Aitzaz</span> Ahmad</a>
+
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Toggle theme">☼</button>
+        <a href="#contact" class="hire-btn">Let's Talk <span>↗</span></a>
+      </div>
     </nav>
-       <section class="hero" id="home">
+  </header>
 
-      <div class="hero-left">
-          <p class="script-text">Dream Big,<br>Build Bigger...</p>
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="status-dot"></span> Available to learn and collaborate</p>
+        <p class="script-text">Dream Big,<br>Build Bigger<span class="accent">.</span></p>
+        <p class="hello">Hello, I'm</p>
+        <h1>Aitzaz Ahmad <span>Ghalib</span></h1>
+        <h2 class="role-line">I'm a <span id="changingText">Web Developer</span><span class="typing-caret">|</span></h2>
+        <p class="intro">I create modern, responsive and user-friendly websites using HTML, CSS, JavaScript and WordPress.</p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">Explore My Work <span>↗</span></a>
+          <a href="Aitzaz-Ahmad-Ghalib-CV.pdf" class="btn btn-outline" target="_blank" rel="noopener">View My CV</a>
+        </div>
+        <div class="socials" aria-label="Social media links">
+          <a href="https://www.instagram.com/aitzaz__ahmad?mdxt=MXZ3Z3RqZzk5Zm11dw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+          <a href="https://www.facebook.com/share/1D38CrKZVT/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
+          <a href="https://www.tiktok.com/@aitzazahmad?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TK</a>
+        </div>
       </div>
 
-      <div class="hero-middle">
-         <img src="images/Polish_20260529_215325540~2.jpg.jpeg"
-             alt="Aitzaz Ahmad Ghalib">
+      <div class="hero-visual reveal">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-photo-card tilt-card">
+          <div class="photo-frame">
+            <img src="images/Polish_20260529_215325540~2.jpg.jpeg" alt="Portrait of Aitzaz Ahmad Ghalib" fetchpriority="high">
+          </div>
+          <div class="floating-chip chip-top"><span class="chip-icon">✦</span> Creative ideas</div>
+          <div class="floating-chip chip-bottom"><span class="chip-icon">⌘</span> Clean code</div>
+        </div>
+        <div class="hero-side-label">DESIGN · DEVELOP · CREATE</div>
+      </div>
+    </section>
+
+    <section class="about-skills section-shell" id="about">
+      <article class="glass-card about-card reveal">
+        <p class="eyebrow">A little introduction</p>
+        <h2 class="section-heading">About <span>Me</span></h2>
+        <p>I'm Aitzaz Ahmad Ghalib, a web development learner from Pakistan. I enjoy turning ideas into useful, attractive and easy-to-use websites. I work with HTML, CSS, JavaScript, WordPress and Elementor, and I keep improving my skills by building projects.</p>
+        <a href="#contact" class="text-link">Let's connect <span>↗</span></a>
+      </article>
+
+      <article class="glass-card skills-card reveal" id="skills">
+        <p class="eyebrow">What I work with</p>
+        <h2 class="section-heading">My <span>Skills</span></h2>
+        <div class="skills-grid">
+          <div class="skill-box"><span>🌐</span> HTML5</div>
+          <div class="skill-box"><span>🎨</span> CSS3</div>
+          <div class="skill-box"><span>⚡</span> JavaScript</div>
+          <div class="skill-box"><span>▣</span> WordPress</div>
+          <div class="skill-box"><span>✧</span> Elementor</div>
+          <div class="skill-box"><span>⌘</span> GitHub</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="tech-section section-shell reveal">
+      <div class="section-topline"><p class="eyebrow">My toolkit</p><span class="section-kicker">TOOLS & TECHNOLOGIES</span></div>
+      <div class="tech-marquee" aria-label="Technologies">
+        <div class="tech-track">
+          <span>HTML5</span><i>✦</i><span>CSS3</span><i>✦</i><span>JavaScript</span><i>✦</i><span>WordPress</span><i>✦</i><span>Elementor</span><i>✦</i><span>GitHub</span><i>✦</i>
+          <span>HTML5</span><i>✦</i><span>CSS3</span><i>✦</i><span>JavaScript</span><i>✦</i><span>WordPress</span><i>✦</i><span>Elementor</span><i>✦</i><span>GitHub</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects section-shell" id="projects">
+      <div class="section-header reveal">
+        <div><p class="eyebrow">Selected work</p><h2 class="section-heading">Featured <span>Projects</span></h2></div>
+        <p class="section-description">A selection of practice projects and websites I've been building as I grow my skills.</p>
       </div>
 
-      <div class="hero-right">
-          <p class="hello">Hello, I'm</p>
-          <h1>Aitzaz <span>Ghalib</span></h1>
-          <h2><span id="changingText">Website Designer</span></h2>
-          <p class="intro">I create modern, responsive and
-          user-friendly websites using HTML,CSS,JS and
-          WordPress.</p>
-
-          <div class="hero-buttons">
-              <a href="#projects" class="btn-purple">View My Work</a>
-              <a href="Aitzaz-Ahmad-Ghalib-CV.pdf" class="btn-outline">Download CV</a>
-          </div>
-
-          <div class="socials">
-              <a href="https://www.instagram.com/aitzaz__ahmad?mdxt=MXZ3Z3RqZzk5Zm11dw==" target="_blank">INS</a>
-              <a href="https://www.facebook.com/share/1D38CrKZVT/" target="_blank">FB</a>
-              <a href="https://wa.me/qr/3JVFHHV5F6SPC1" target="_blank">WP</a>
-              <a href="https://www.tiktok.com/@aitzazahmad?is_from_webapp=1&sender_device=pc" target="_blank">TK</a>
-          </div>
+      <div class="filter-bar reveal" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all" type="button">All Projects</button>
+        <button class="filter-btn" data-filter="html" type="button">HTML & CSS</button>
+        <button class="filter-btn" data-filter="wordpress" type="button">WordPress</button>
       </div>
 
-  </section>
+      <div class="project-grid">
+        <article class="project-card tilt-card reveal" data-category="html">
+          <div class="project-image">
+            <img src="images/istockphoto-1147156390-612x612.jpg" alt="Furniture website project preview" loading="lazy">
+            <span class="project-number">01</span>
+          </div>
+          <div class="project-content">
+            <p class="project-type">HTML · CSS</p>
+            <h3>Furniture Website</h3>
+            <p>A furniture shop concept with home and shop sections, built with HTML and CSS.</p>
+            <a href="https://aaitzaz221.github.io/Furniture-website/" class="project-link" target="_blank" rel="noopener noreferrer">View Live Project <span>↗</span></a>
+          </div>
+        </article>
 
-   <section class="about-skills">
+        <article class="project-card tilt-card reveal" data-category="html">
+          <div class="project-image">
+            <img src="images/Screenshot 2026-12-26 225233.png" alt="Personal portfolio website preview" loading="lazy">
+            <span class="project-number">02</span>
+          </div>
+          <div class="project-content">
+            <p class="project-type">HTML · CSS · JavaScript</p>
+            <h3>Personal Portfolio</h3>
+            <p>My personal portfolio, presenting my introduction, skills and selected work.</p>
+            <a href="https://aaitzaz221.github.io/Myportfolio/" class="project-link" target="_blank" rel="noopener noreferrer">View Live Project <span>↗</span></a>
+          </div>
+        </article>
 
-      <div class="card about-card" id="about">
-          <h2>About <span>Me</span></h2>
-          <p>I'm Aitzaz Ahmad Ghalib, a passionate Web
-          Developer from Pakistan. I have completed my FSc
-          and I am a web developer. I love turning
-          ideas into beautiful and functional websites using
-          HTML,CSS,JS WordPress and Elementor.</p>
-          <a href="#contact" class="btn-outline">Learn More</a>
+        <article class="project-card tilt-card reveal" data-category="wordpress">
+          <div class="project-image project-placeholder">
+            <div class="placeholder-mark">W<span>P</span></div>
+            <span class="project-number">03</span>
+          </div>
+          <div class="project-content">
+            <p class="project-type">WORDPRESS · ELEMENTOR</p>
+            <h3>WordPress Practice Site</h3>
+            <p>A local practice project built while learning WordPress and Elementor.</p>
+            <span class="project-link project-coming">Local project · Not publicly hosted</span>
+          </div>
+        </article>
       </div>
+    </section>
 
-      <div class="card skills-card" id="skills">
-          <h2>My <span>Skills</span></h2>
-          <div class="skills-row">
-              <div class="skill-box">HTML</div>
-              <div class="skill-box">JavaScript</div>
-              <div class="skill-box">CSS</div>
-              <div class="skill-box">WordPress</div>
-              <div class="skill-box">Elementor</div>
-          </div>
+    <section class="services section-shell" id="services">
+      <div class="section-header reveal">
+        <div><p class="eyebrow">How I can help</p><h2 class="section-heading">My <span>Services</span></h2></div>
+        <p class="section-description">These are the types of web projects I am learning to design and build.</p>
       </div>
-
-  </section>
-  <section class="projects" id="projects">
-      <h2 class="section-title">My <span>Projects</span></h2>
-
-      <div class="projects-row">
-
-          <div class="project-card">
-              <img src="images/istockphoto-1147156390-612x612.jpg" alt="Furniture Website">
-              <div class="project-text">
-                  <h3>Furniture Website</h3>
-                  <p>A furniture shop website with Home and
-                  Shop pages, made with HTML and CSS.</p>
-                  <a href="https://aaitzaz221.github.io/Furniture-website/" class="btn-outline" target="_blank">Live Demo</a>
-              </div>
-          </div>
-
-          <div class="project-card">
-              <img src="images/Screenshot 2026-12-26 225233.png" alt="Portfolio Website">
-              <div class="project-text">
-                  <h3>Portfolio Website</h3>
-                  <p>My personal portfolio website with a
-                  dark purple design.</p>
-                  <a href="#" class="btn-outline">Live Demo</a>
-              </div>
-          </div>
-
-          <div class="project-card">
-              <img src="im" alt="WordPress Website">
-              <div class="project-text">
-                  <h3>WordPress Website</h3>
-                  <p>A practice website built with WordPress
-                  and Elementor on localhost.</p>
-                  <a href="#" class="btn-outline">Localhost Project</a>
-              </div>
-          </div>
-
+      <div class="service-grid">
+        <article class="glass-card service-card reveal"><span class="service-icon">✧</span><h3>Website Design</h3><p>Modern page layouts with responsive styling and clear navigation.</p><span class="service-index">01 / DESIGN</span></article>
+        <article class="glass-card service-card reveal"><span class="service-icon">▣</span><h3>WordPress Websites</h3><p>Website setup and page building with WordPress and Elementor.</p><span class="service-index">02 / BUILD</span></article>
+        <article class="glass-card service-card reveal"><span class="service-icon">⌘</span><h3>Portfolio Websites</h3><p>Personal websites to present skills, projects and contact information.</p><span class="service-index">03 / SHOWCASE</span></article>
       </div>
-  </section>
-    <section class="services" id="services">
-      <h2 class="section-title">My <span>Services</span></h2>
-      <div class="projects-row">
-          <div class="card">
-              <h3>Website Design</h3>
-              <p>Modern and responsive website design with
-              HTML,CSS and JavaScript.</p>
-          </div>
-          <div class="card">
-              <h3>WordPress Website</h3>
-              <p>Complete WordPress website with Elementor,
-              easy to manage.</p>
-          </div>
-          <div class="card">
-              <h3>Portfolio Website</h3>
-              <p>Personal portfolio website to show your
-              work and skills.</p>
-          </div>
+    </section>
+
+    <section class="process section-shell" id="process">
+      <div class="section-header reveal"><div><p class="eyebrow">From idea to launch</p><h2 class="section-heading">How I <span>Work</span></h2></div></div>
+      <div class="process-grid">
+        <article class="process-item reveal"><span>01</span><h3>Plan</h3><p>Understand the goal, content and pages needed.</p></article>
+        <article class="process-item reveal"><span>02</span><h3>Design</h3><p>Choose a clear layout, colors and visual direction.</p></article>
+        <article class="process-item reveal"><span>03</span><h3>Build & Test</h3><p>Create the website and check it on different screens.</p></article>
+        <article class="process-item reveal"><span>04</span><h3>Launch</h3><p>Prepare the finished website to be shared online.</p></article>
       </div>
-  </section>
+    </section>
 
-    <!-- Kaam karne ka tareeqa -->
-<section class="process" id="process">
-  <h2 class="section-title">How I Work</h2>
-  <div class="process-row">
-    <div class="card">
-      <h3>1. Design</h3>
-      <p>First we decide the colours, layout and pages of your website.</p>
-    </div>
-    <div class="card">
-      <h3>2. Build</h3>
-      <p>Then I build the website with HTML, CSS, JAVASCRIPT or WordPress.</p>
-    </div>
-    <div class="card">
-      <h3>3. Mobile Check</h3>
-      <p>I check every page on mobile so it looks perfect on all screens.</p>
-    </div>
-    <div class="card">
-      <h3>4. Launch</h3>
-      <p>Finally your website goes live and ready to share.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Tools -->
-<section class="tools" id="tools">
-  <h2 class="section-title">Tools I Use</h2>
-  <div class="tools-row">
-    <div class="card"><h3>VS Code</h3><p>Writing clean HTML, CSS and JAVASCRIPT code.</p></div>
-    <div class="card"><h3>WordPress</h3><p>Complete websites with Elementor.</p></div>
-    <div class="card"><h3>Design Tools</h3><p>For clean and modern designs.</p></div>
-    <div class="card"><h3>Live</h3><p>Putting websites live on the internet.</p></div>
-  </div>
-</section>
-
-<!-- Aam sawal jawab -->
-<section class="faq" id="faq">
-  <h2 class="section-title">Frequently Asked Questions</h2>
-  <div class="card faq-card">
-    <h3>How long does a website take?</h3>
-    <p>A simple website usually takes a few days, depending on the pages and design.</p>
-    <h3>Will my website work on mobile?</h3>
-    <p>Yes, every website is made mobile friendly and checked on small screens.</p>
-    <h3>How can I order a website?</h3>
-    <p>Fill the Get in Touch form below and it will open my WhatsApp directly.</p>
-  </div>
-</section>
-
-<!-- Khoobiyon wali patti -->
-<section class="stats">
-  <div class="stats-row">
-    <div class="stat"><strong>3+</strong><span>Projects Done</span></div>
-    <div class="stat"><strong>100%</strong><span>Mobile Friendly</span></div>
-    <div class="stat"><strong>HTML+CSS+JS</strong><span>Clean Code</span></div>
-    <div class="stat"><strong>WordPress</strong><span>Elementor Design</span></div>
-  </div>
-</section>
-
-  <section class="contact" id="contact">
-      <div class="contact-row">
-
-          <div class="card form-card">
-              <h2>Get in <span>Touch</span></h2>
-              <label>Your Name</label>
-              <input type="text" id="clientName" placeholder="Enter your name">
-              <label>WhatsApp Number</label>
-              <input type="text" id="clientNumber" placeholder="Enter your WhatsApp number">
-              <label>Which type of service do you want?</label>
-              <textarea id="clientService" rows="4" placeholder="Write here..."></textarea>
-              <button class="submit-btn" onclick="sendWhatsApp()">Submit</button>
-          </div>
-
-          <div class="card info-card">
-              <h2>Contact <span>Info</span></h2>
-              <p><strong>Name:</strong> Aitzaz Ahmad Ghalib</p>
-              <p><strong>Email:</strong> aaitzaz221@gmail.com</p>
-              <p><strong>WhatsApp:</strong> 03275213308</p>
-              <h3>We provide these services:</h3>
-              <p>Website Designing</p>
-              <p>HTML</p>
-              <p>CSS</p>
-              <p>JavaScript</p>
-              <p>WordPress Website</p>
-          </div>
-
+    <section class="stats-section section-shell reveal">
+      <div class="stats-grid">
+        <div class="stat-item"><strong>3+</strong><span>Practice Projects</span></div>
+        <div class="stat-item"><strong>6+</strong><span>Tools & Technologies</span></div>
+        <div class="stat-item"><strong>100%</strong><span>Learning Mindset</span></div>
+        <div class="stat-item"><strong>Always</strong><span>Improving</span></div>
       </div>
-  </section>
-    <footer>
-      <p>© 2026 Aitzaz Ahmad Ghalib. All Rights Reserved.</p>
-      <p>Thanks for visiting my portfolio</p>
-      <p>Privacy Policy | Terms &amp; Conditions</p>
+    </section>
+
+    <section class="faq section-shell" id="faq">
+      <div class="section-header reveal"><div><p class="eyebrow">A few quick answers</p><h2 class="section-heading">Frequently Asked <span>Questions</span></h2></div></div>
+      <div class="faq-list">
+        <details class="faq-item reveal"><summary>What technologies do you use?</summary><p>I currently work with HTML, CSS, JavaScript, WordPress and Elementor, and continue learning new tools.</p></details>
+        <details class="faq-item reveal"><summary>Will the website work on mobile?</summary><p>Responsive layouts are a priority. I test designs at different screen sizes and improve any layout issues I find.</p></details>
+        <details class="faq-item reveal"><summary>How can I discuss a website idea?</summary><p>Use the contact section to prepare a message. Replace the sample contact details with a safe, approved business contact before publishing.</p></details>
+      </div>
+    </section>
+
+    <section class="contact section-shell" id="contact">
+      <div class="contact-intro reveal"><p class="eyebrow">Have an idea?</p><h2 class="section-heading">Let's create something <span>great.</span></h2><p>Share a little about the website you have in mind.</p>
+        <div class="contact-note"><span>✉</span><div><strong>Email</strong><p>Replace with a dedicated, public contact email before publishing.</p></div></div>
+        <div class="contact-note"><span>↗</span><div><strong>Social profiles</strong><p>You can also connect through the social links above.</p></div></div>
+      </div>
+      <form class="glass-card contact-form reveal" id="contactForm">
+        <label for="clientName">Your name</label>
+        <input type="text" id="clientName" name="name" placeholder="Enter your name" maxlength="70" required>
+        <label for="clientEmail">Email (optional)</label>
+        <input type="email" id="clientEmail" name="email" placeholder="Enter your email">
+        <label for="clientService">Tell me about your idea</label>
+        <textarea id="clientService" name="service" rows="5" placeholder="What kind of website do you need?" maxlength="1000" required></textarea>
+        <button class="btn btn-primary submit-btn" type="submit">Prepare WhatsApp Message <span>↗</span></button>
+        <p class="form-hint">This opens WhatsApp with your message ready to review and send.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner"><a class="logo" href="#home"><span>Aitzaz</span> Ahmad</a><p>© <span id="year"></span> Aitzaz Ahmad Ghalib. Built with curiosity and code.</p><a href="#home" class="back-top">Back to top ↑</a></div>
   </footer>
-  <a href="#home" class="top-btn" id="topBtn">↑</a>
+
+  <a href="#home" class="top-btn" id="topBtn" aria-label="Back to top">↑</a>
+  <a href="#" class="whatsapp-float" id="whatsappFloat" aria-label="Contact on WhatsApp" title="WhatsApp">✆</a>
+
+  <!-- JavaScript is kept at the bottom of the HTML as requested. -->
   <script>
-    var topBtn = document.getElementById("topBtn");
-    window.onscroll = function() {
-        if (window.scrollY > 300) {
-            topBtn.style.display = "block";
-        } else {
-            topBtn.style.display = "none";
-        }
-    };
+    // IMPORTANT: Replace this with a public business WhatsApp number approved for website use.
+    // Use country code only, without +, spaces or leading zero. Example format: 92XXXXXXXXXX
+    const WHATSAPP_NUMBER = "92XXXXXXXXXX"; // Add only a parent/guardian-approved public contact number.
+    const PUBLIC_EMAIL = "your-approved-contact@example.com"; // Use a parent/guardian-approved public email.
 
-    function sendWhatsApp() {
-        var name = document.getElementById("clientName").value;
-        var number = document.getElementById("clientNumber").value;
-        var service = document.getElementById("clientService").value;
-        if (name == "" || number == "" || service == "") {
-            alert("Please fill all the boxes first.");
-            return;
-        }
-        var message = "Assalam-o-Alaikum, my name is " + name +
-                      ". My WhatsApp number is " + number +
-                      ". I want this service: " + service;
-        var url = "https://wa.me/923275213308?text=" + encodeURIComponent(message);
-        window.open(url, "_blank");
+    // Mobile navigation
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    const navAnchors = document.querySelectorAll(".nav-links a");
+
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      menuBtn.classList.remove("is-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Open navigation");
     }
-    var sections = document.querySelectorAll("section[id], div[id]");
-var navLinks = document.querySelectorAll(".nav-links a");
-window.addEventListener("scroll", function() {
-    var current = "home";
-    sections.forEach(function(section) {
-        if (window.scrollY >= section.offsetTop - 200) {
-            current = section.id;
-        }
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.classList.toggle("is-open", isOpen);
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
     });
-    navLinks.forEach(function(link) {
-        link.classList.remove("active");
-        if (link.getAttribute("href") == "#" + current) {
-            link.classList.add("active");
-        }
+
+    navAnchors.forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
     });
-});
-var words = ["Website Designer", "WP Developer", "Elementor Expert"];
-var wordIndex = 0;
-var changingText = document.getElementById("changingText");
-setInterval(function() {
-    wordIndex = wordIndex + 1;
-    if (wordIndex >= words.length) {
-        wordIndex = 0;
+
+    // Theme switcher: dark theme remains the default.
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    if (savedTheme === "light") document.body.classList.add("light-theme");
+
+    function updateThemeButton() {
+      const light = document.body.classList.contains("light-theme");
+      themeToggle.textContent = light ? "☾" : "☼";
+      themeToggle.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", light ? "#f3f7fc" : "#0b1220");
     }
-    changingText.style.opacity = "0";
-    setTimeout(function() {
-        changingText.textContent = words[wordIndex];
-        changingText.style.opacity = "1";
-    }, 400);
-}, 2500);
-      document.getElementById('menuBtn').onclick = function() {
-  document.querySelector('.nav-links').classList.toggle('open');
-};
-      document.getElementById('closeBtn').onclick = function() {
-  document.querySelector('.nav-links').classList.remove('open');
-  document.getElementById('closeBtn').style.display = 'none';
-};
-document.getElementById('menuBtn').onclick = function() {
-  document.querySelector('.nav-links').classList.toggle('open');
-  var cb = document.getElementById('closeBtn');
-  cb.style.display = document.querySelector('.nav-links').classList.contains('open') ? 'block' : 'none';
-};
-      // Loading animation band karna
-window.addEventListener('load', function() {
-  setTimeout(function() {
-    document.getElementById('loader').classList.add('hide');
-  }, 800);
-});
+    updateThemeButton();
 
-// Scroll par sections dikhana
-var revealItems = document.querySelectorAll('section, .card');
-revealItems.forEach(function(item) { item.classList.add('reveal'); });
-var observer = new IntersectionObserver(function(entries) {
-  entries.forEach(function(entry) {
-    if (entry.isIntersecting) entry.target.classList.add('show');
-  });
-}, { threshold: 0.12 });
-revealItems.forEach(function(item) { observer.observe(item); });
-</script>
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light-theme");
+      localStorage.setItem("portfolio-theme", document.body.classList.contains("light-theme") ? "light" : "dark");
+      updateThemeButton();
+    });
 
-    <a href="https://wa.me/923275213308" class="whatsapp-btn" target="_blank">
-  <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
-</a>
+    // Typing animation
+    const roles = ["Web Developer", "Website Designer", "WordPress Learner", "Frontend Creator"];
+    const changingText = document.getElementById("changingText");
+    let roleIndex = 0;
+    let charIndex = roles[0].length;
+    let deleting = true;
 
+    function typeRole() {
+      const current = roles[roleIndex];
+      changingText.textContent = deleting ? current.slice(0, charIndex--) : current.slice(0, charIndex++);
+      let delay = deleting ? 48 : 85;
 
+      if (!deleting && charIndex > current.length) {
+        deleting = true;
+        delay = 1200;
+      } else if (deleting && charIndex < 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        charIndex = 0;
+        delay = 250;
+      }
+      window.setTimeout(typeRole, delay);
+    }
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.setTimeout(typeRole, 1400);
+    }
+
+    // Scroll reveal
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+      revealItems.forEach(item => revealObserver.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("is-visible"));
+    }
+
+    // Active navigation and back-to-top button
+    const topBtn = document.getElementById("topBtn");
+    const pageSections = document.querySelectorAll("main section[id]");
+    function onScroll() {
+      topBtn.classList.toggle("visible", window.scrollY > 450);
+      let current = "home";
+      pageSections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 180) current = section.id;
+      });
+      navAnchors.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Project gallery filters
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        projectCards.forEach(card => {
+          const show = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("is-filtered-out", !show);
+        });
+      });
+    });
+
+    // Subtle 3D tilt only on fine-pointer devices; disabled for touch/reduced motion.
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (finePointer && !reduceMotion) {
+      document.querySelectorAll(".tilt-card").forEach(card => {
+        card.addEventListener("pointermove", event => {
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+          card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 5}deg) rotateY(${(x - 0.5) * 7}deg) translateY(-4px)`;
+        });
+        card.addEventListener("pointerleave", () => card.style.transform = "");
+      });
+    }
+
+    // Custom cursor on desktop only.
+    const cursorDot = document.getElementById("cursorDot");
+    const cursorRing = document.getElementById("cursorRing");
+    if (finePointer && !reduceMotion) {
+      document.body.classList.add("custom-cursor-enabled");
+      let pointerX = 0, pointerY = 0;
+      window.addEventListener("pointermove", event => {
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        cursorDot.style.left = pointerX + "px";
+        cursorDot.style.top = pointerY + "px";
+        cursorRing.style.left = pointerX + "px";
+        cursorRing.style.top = pointerY + "px";
+      }, { passive: true });
+      document.querySelectorAll("a, button, input, textarea, summary").forEach(el => {
+        el.addEventListener("pointerenter", () => cursorRing.classList.add("cursor-hover"));
+        el.addEventListener("pointerleave", () => cursorRing.classList.remove("cursor-hover"));
+      });
+    }
+
+    // Lightweight canvas particles. Automatically reduced on small screens.
+    const canvas = document.getElementById("particleCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let canvasWidth = 0, canvasHeight = 0;
+    const isSmallScreen = window.matchMedia("(max-width: 700px)").matches;
+    const particleCount = reduceMotion ? 0 : (isSmallScreen ? 22 : 48);
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvasWidth = window.innerWidth;
+      canvasHeight = window.innerHeight;
+      canvas.width = Math.floor(canvasWidth * dpr);
+      canvas.height = Math.floor(canvasHeight * dpr);
+      canvas.style.width = canvasWidth + "px";
+      canvas.style.height = canvasHeight + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function createParticles() {
+      particles = Array.from({ length: particleCount }, () => ({
+        x: Math.random() * canvasWidth,
+        y: Math.random() * canvasHeight,
+        radius: Math.random() * 1.8 + 0.5,
+        speedX: (Math.random() - 0.5) * 0.25,
+        speedY: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.45 + 0.12
+      }));
+    }
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+      const light = document.body.classList.contains("light-theme");
+      particles.forEach((p, index) => {
+        p.x += p.speedX;
+        p.y += p.speedY;
+        if (p.x < 0 || p.x > canvasWidth) p.speedX *= -1;
+        if (p.y < 0 || p.y > canvasHeight) p.speedY *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = light ? `rgba(2,132,199,${p.alpha * 0.55})` : `rgba(56,189,248,${p.alpha})`;
+        ctx.fill();
+
+        for (let j = index + 1; j < particles.length; j++) {
+          const other = particles[j];
+          const dx = p.x - other.x, dy = p.y - other.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < 105) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(other.x, other.y);
+            ctx.strokeStyle = light ? `rgba(2,132,199,${0.07 * (1 - distance / 105)})` : `rgba(56,189,248,${0.12 * (1 - distance / 105)})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+      });
+      if (!document.hidden && particleCount > 0) requestAnimationFrame(drawParticles);
+    }
+    resizeCanvas();
+    createParticles();
+    if (particleCount > 0) drawParticles();
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      createParticles();
+    }, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && particleCount > 0) drawParticles();
+    });
+
+    // Contact form opens WhatsApp after the owner replaces the placeholder number.
+    const contactForm = document.getElementById("contactForm");
+    function openWhatsAppMessage(message) {
+      if (!/^92\d{10}$/.test(WHATSAPP_NUMBER)) {
+        alert("Please add a parent/guardian-approved public contact number in the WHATSAPP_NUMBER setting near the bottom of index.html.");
+        return;
+      }
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+    }
+    contactForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!contactForm.reportValidity()) return;
+      const name = document.getElementById("clientName").value.trim();
+      const email = document.getElementById("clientEmail").value.trim();
+      const service = document.getElementById("clientService").value.trim();
+      const message = `Assalam-o-Alaikum, my name is ${name}.${email ? " My email is " + email + "." : ""} I would like to discuss: ${service}`;
+      openWhatsAppMessage(message);
+    });
+    document.getElementById("whatsappFloat").addEventListener("click", event => {
+      event.preventDefault();
+      openWhatsAppMessage("Assalam-o-Alaikum, I would like to discuss a website project.");
+    });
+
+    // Footer year and loader
+    document.getElementById("year").textContent = new Date().getFullYear();
+    window.addEventListener("load", () => {
+      window.setTimeout(() => document.getElementById("loader").classList.add("loader-hidden"), 350);
+    });
+    window.setTimeout(() => document.getElementById("loader").classList.add("loader-hidden"), 3500);
+  </script>
 </body>
 </html>
