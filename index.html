@@ -10,6 +10,7 @@
     <nav>
         <div class="logo" ><span>Aitzaz</span>Ahmad</div>
         <button class="menu-btn" id="menuBtn">☰</button>
+        <button class="close-btn" id="closeBtn">✕</button>
         <div class="nav-links">
             <a href="#home" class="active">Home</a>
             <a href="#about">About</a>
@@ -283,6 +284,15 @@ setInterval(function() {
 }, 2500);
       document.getElementById('menuBtn').onclick = function() {
   document.querySelector('.nav-links').classList.toggle('open');
+};
+      document.getElementById('closeBtn').onclick = function() {
+  document.querySelector('.nav-links').classList.remove('open');
+  document.getElementById('closeBtn').style.display = 'none';
+};
+document.getElementById('menuBtn').onclick = function() {
+  document.querySelector('.nav-links').classList.toggle('open');
+  var cb = document.getElementById('closeBtn');
+  cb.style.display = document.querySelector('.nav-links').classList.contains('open') ? 'block' : 'none';
 };
 </script>
 
