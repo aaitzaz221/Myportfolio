@@ -354,3 +354,52 @@ main, .site-header, .footer, .top-btn, .whatsapp-float { position: relative; z-i
   .reveal { opacity: 1; transform: none; }
   #particleCanvas, .cursor-dot, .cursor-ring { display: none !important; }
 }
+
+/* Restore simple centered circular profile photo */
+.hero-visual {
+  display: grid;
+  place-items: center;
+  min-height: 450px;
+}
+
+.hero-photo-card {
+  width: min(320px, 78vw);
+  aspect-ratio: 1 / 1;
+  padding: 10px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.photo-frame {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+}
+
+/* Remove all floating labels and orbit decorations */
+.floating-chip,
+.hero-orbit,
+.hero-side-label {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .hero-visual {
+    min-height: 340px;
+  }
+
+  .hero-photo-card {
+    width: min(270px, 72vw);
+  }
+}
+
