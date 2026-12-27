@@ -9,6 +9,7 @@
 <body>
     <nav>
         <div class="logo" ><span>Aitzaz</span>Ahmad</div>
+        <button class="menu-btn" id="menuBtn">☰</button>
         <div class="nav-links">
             <a href="#home" class="active">Home</a>
             <a href="#about">About</a>
@@ -280,6 +281,9 @@ setInterval(function() {
         changingText.style.opacity = "1";
     }, 400);
 }, 2500);
+      document.getElementById('menuBtn').onclick = function() {
+  document.querySelector('.nav-links').classList.toggle('open');
+};
 </script>
 
     <a href="https://wa.me/923275213308" class="whatsapp-btn" target="_blank">
