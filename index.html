@@ -7,6 +7,10 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div id="loader">
+  <div class="loader-ring"></div>
+  <p>Aitzaz Ahmad Ghalib</p>
+    </div>
     <nav>
         <div class="logo" ><span>Aitzaz</span>Ahmad</div>
         <button class="menu-btn" id="menuBtn">☰</button>
@@ -295,6 +299,22 @@ document.getElementById('menuBtn').onclick = function() {
   var cb = document.getElementById('closeBtn');
   cb.style.display = document.querySelector('.nav-links').classList.contains('open') ? 'block' : 'none';
 };
+      // Loading animation band karna
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    document.getElementById('loader').classList.add('hide');
+  }, 800);
+});
+
+// Scroll par sections dikhana
+var revealItems = document.querySelectorAll('section, .card');
+revealItems.forEach(function(item) { item.classList.add('reveal'); });
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) entry.target.classList.add('show');
+  });
+}, { threshold: 0.12 });
+revealItems.forEach(function(item) { observer.observe(item); });
 </script>
 
     <a href="https://wa.me/923275213308" class="whatsapp-btn" target="_blank">
