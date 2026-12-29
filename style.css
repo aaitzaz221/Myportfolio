@@ -700,4 +700,29 @@ main, .site-header, .footer, .top-btn, .whatsapp-float { position: relative; z-i
     transition: none;
   }
 }
+/* Graphics advancement */
+.hero-glow {
+  animation: glowMove 9s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(45px, 30px) scale(1.18); }
+}
+
+.project-card:hover,
+.service-card:hover,
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 45px rgba(56, 189, 248, 0.22);
+}
+
+.btn-primary {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(56, 189, 248, 0.35);
+}
 
